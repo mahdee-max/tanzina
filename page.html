@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Surprise! 🎉</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0a0a23 0%, #1a1a2e 50%, #16213e 100%);
+            color: white;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Animated background stars */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite ease-in-out alternate;
+        }
+
+        /* Main container */
+        .container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Birthday card */
+        .birthday-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 50px 40px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.3),
+                0 0 0 1px rgba(255, 255, 255, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transform: scale(0.8) translateY(50px);
+            opacity: 0;
+            animation: cardEntrance 1.5s ease-out 0.5s forwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .birthday-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        /* Header section */
+        .greeting-header {
+            font-size: 1.1em;
+            color: #ffd700;
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s ease-out 2s forwards;
+            font-weight: 300;
+        }
+
+        .main-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4em;
+            font-weight: 700;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #ffd93d);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: 
+                gradientShift 4s ease-in-out infinite,
+                fadeInUp 1s ease-out 2.3s forwards;
+            opacity: 0;
+            transform: translateY(20px);
+            margin-bottom: 25px;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+        }
+
+        .birthday-person {
+            font-size: 1.8em;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s ease-out 2.6s forwards;
+        }
+
+        .tagline {
+            font-size: 1.2em;
+            color: #e8e8e8;
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s ease-out 2.9s forwards;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        /* Message sections */
+        .celebration-message {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            border-left: 4px solid #ffd700;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s ease-out 3.2s forwards;
+        }
+
+        .celebration-message h3 {
+            color: #ffd700;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .celebration-message p {
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: #f0f0f0;
+        }
+
+        /* Interactive buttons */
+        .button-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s ease-out 3.5s forwards;
+        }
+
+        .surprise-btn {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.3);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .surprise-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(255, 107, 107, 0.4);
+        }
+
+        .surprise-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .message-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .message-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Hidden sections */
+        .surprise-section, .message-section {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            text-align: center;
+        }
+
+        .message-section {
+            background: linear-gradient(45deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+        }
+
+        .surprise-content, .message-content {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            padding: 50px;
+            border-radius: 25px;
+            max-width: 700px;
+            width: 90%;
+            animation: surpriseAppear 1s ease-out;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .surprise-title, .message-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5em;
+            margin-bottom: 25px;
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .surprise-message, .message-text {
+            font-size: 1.3em;
+            line-height: 1.8;
+            color: #f0f0f0;
+            margin-bottom: 30px;
+        }
+
+        .close-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Firework animations */
+        .firework {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            animation: explode 3s ease-out infinite;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .floating-heart {
+            position: absolute;
+            color: #ff6b6b;
+            font-size: 24px;
+            animation: floatUp 4s ease-in-out infinite;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        .sparkle {
+            position: absolute;
+            color: #ffd700;
+            font-size: 18px;
+            animation: sparkleAnim 2s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        /* Keyframe animations */
+        @keyframes cardEntrance {
+            to {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        @keyframes surpriseAppear {
+            from {
+                transform: scale(0.5) rotate(10deg);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        @keyframes explode {
+            0% {
+                opacity: 1;
+                transform: scale(0);
+            }
+            20% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: scale(2);
+            }
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100px) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes sparkleAnim {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0) rotate(0deg);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.2) rotate(180deg);
+            }
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 768px) {
+            .birthday-card {
+                padding: 30px 20px;
+                margin: 10px;
+            }
+            
+            .main-title {
+                font-size: 3em;
+            }
+            
+            .button-group {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .surprise-content, .message-content {
+                padding: 30px 20px;
+            }
+            
+            .surprise-title, .message-title {
+                font-size: 2.5em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-title {
+                font-size: 2.5em;
+            }
+            
+            .birthday-person {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated stars background -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Main content -->
+    <div class="container">
+        <div class="birthday-card">
+            <div class="greeting-header">Thousands of iterations confirm:</div>
+            
+            <h1 class="main-title">Happy Birthday!</h1>
+            
+            <div class="birthday-person">Beautiful Soul</div>
+            
+            <p class="tagline">You light up every room you enter!</p>
+            
+            <div class="celebration-message">
+                <h3>✨ Thanks for adding sparkle to life ✨</h3>
+                <p><strong>Celebrate like a supernova!</strong></p>
+                <p>Wishing you joy, laughter, and brilliance in every moment of your year ahead.</p>
+            </div>
+            
+            <div class="button-group">
+                <button class="surprise-btn" onclick="showSurprise()">
+                    🎉 Your Special Surprise 🎉
+                </button>
+                <button class="message-btn" onclick="showMessage()">
+                    💌 Heartfelt Message 💌
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Surprise Section -->
+    <div class="surprise-section" id="surpriseSection">
+        <div class="surprise-content">
+            <h2 class="surprise-title">🎊 Surprise Celebration! 🎊</h2>
+            <div class="surprise-message">
+                <p><strong>You're not just celebrating another year—</strong></p>
+                <p>You're celebrating another year of being absolutely <em>amazing</em>!</p>
+                <br>
+                <p>May this new chapter sparkle with adventures, dreams fulfilled, and moments that make your heart dance with joy!</p>
+                <br>
+                <p><strong>Here's to you and all the magical possibilities ahead! ✨🥳</strong></p>
+            </div>
+            <button class="close-btn" onclick="closeSurprise()">Close & Continue Celebrating</button>
+        </div>
+    </div>
+
+    <!-- Message Section -->
+    <div class="message-section" id="messageSection">
+        <div class="message-content">
+            <h2 class="message-title">💖 From the Heart 💖</h2>
+            <div class="message-text">
+                <p>Your friendship brings so much light into this world.</p>
+                <p>Every laugh we share, every moment we create together, makes life more beautiful.</p>
+                <br>
+                <p><strong>On your special day, I want you to know how grateful I am to have you in my life.</strong></p>
+                <br>
+                <p>May your birthday be filled with love, surrounded by those who cherish you, and may the year ahead bring you everything your heart desires! 🌟</p>
+            </div>
+            <button class="close-btn" onclick="closeMessage()">Thank You for Being You!</button>
+        </div>
+    </div>
+
+    <script>
+        // Create animated background stars
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const numStars = 100;
+            
+            for (let i = 0; i < numStars; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Create firework effect
+        function createFirework(x = null, y = null) {
+            const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#ffd93d', '#ff9ff3', '#a8e6cf'];
+            
+            const firework = document.createElement('div');
+            firework.className = 'firework';
+            firework.style.background = colors[Math.floor(Math.random() * colors.length)];
+            firework.style.left = (x || Math.random() * window.innerWidth) + 'px';
+            firework.style.top = (y || Math.random() * window.innerHeight * 0.7) + 'px';
+            firework.style.boxShadow = `0 0 20px ${firework.style.background}`;
+            
+            document.body.appendChild(firework);
+            
+            // Create explosion particles
+            setTimeout(() => {
+                for (let i = 0; i < 12; i++) {
+                    createParticle(
+                        parseFloat(firework.style.left),
+                        parseFloat(firework.style.top),
+                        colors[Math.floor(Math.random() * colors.length)]
+                    );
+                }
+                firework.remove();
+            }, 600);
+        }
+
+        function createParticle(x, y, color) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.background = color;
+            particle.style.left = x + 'px';
+            particle.style.top = y + 'px';
+            particle.style.boxShadow = `0 0 10px ${color}`;
+            
+            const angle = (Math.PI * 2 * Math.random());
+            const velocity = 50 + Math.random() * 150;
+            const vx = Math.cos(angle) * velocity;
+            const vy = Math.sin(angle) * velocity;
+            
+            document.body.appendChild(particle);
+            
+            let px = x, py = y, opacity = 1, gravity = 0.5;
+            
+            const animate = () => {
+                px += vx * 0.016;
+                py += vy * 0.016;
+                vy += gravity;
+                opacity -= 0.015;
+                
+                particle.style.left = px + 'px';
+                particle.style.top = py + 'px';
+                particle.style.opacity = opacity;
+                
+                if (opacity > 0 && py < window.innerHeight) {
+                    requestAnimationFrame(animate);
+                } else {
+                    particle.remove();
+                }
+            };
+            
+            animate();
+        }
+
+        // Create floating hearts
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.innerHTML = ['♥', '💖', '💕', '💗', '💘'][Math.floor(Math.random() * 5)];
+            heart.style.left = Math.random() * window.innerWidth + 'px';
+            heart.style.top = window.innerHeight + 'px';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            heart.style.fontSize = (Math.random() * 10 + 16) + 'px';
+            
+            document.body.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 4000);
+        }
+
+        // Create sparkles
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.innerHTML = ['✨', '⭐', '🌟', '💫'][Math.floor(Math.random() * 4)];
+            sparkle.style.left = Math.random() * window.innerWidth + 'px';
+            sparkle.style.top = Math.random() * window.innerHeight + 'px';
+            sparkle.style.animationDelay = Math.random() * 1 + 's';
+            
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => sparkle.remove(), 2000);
+        }
+
+        // Show surprise section
+        function showSurprise() {
+            document.getElementById('surpriseSection').style.display = 'flex';
+            
+            // Create burst of fireworks
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => createFirework(), i * 150);
+            }
+            
+            // Create floating hearts
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => createFloatingHeart(), i * 300);
+            }
+        }
+
+        // Show message section
+        function showMessage() {
+            document.getElementById('messageSection').style.display = 'flex';
+            
+            // Create gentle sparkles
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => createSparkle(), i * 200);
+            }
+        }
+
+        // Close sections
+        function closeSurprise() {
+            document.getElementById('surpriseSection').style.display = 'none';
+        }
+
+        function closeMessage() {
+            document.getElementById('messageSection').style.display = 'none';
+        }
+
+        // Initialize effects
+        window.addEventListener('load', () => {
+            createStars();
+            
+            // Ambient fireworks
+            setInterval(() => createFirework(), 4000);
+            
+            // Ambient sparkles
+            setInterval(() => createSparkle(), 3000);
+            
+            // Ambient hearts
+            setInterval(() => createFloatingHeart(), 5000);
+            
+            // Initial celebration
+            setTimeout(() => {
+                for (let i = 0; i < 8; i++) {
+                    setTimeout(() => createFirework(), i * 400);
+                }
+            }, 5000);
+        });
+
+        // Add click effect for extra fun
+        document.addEventListener('click', (e) => {
+            if (e.target.tagName !== 'BUTTON') {
+                createSparkle();
+                setTimeout(() => createFirework(e.clientX, e.clientY), 100);
+            }
+        });
+    </script>
+</body>
+</html>
